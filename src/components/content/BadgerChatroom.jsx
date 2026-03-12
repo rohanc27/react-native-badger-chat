@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from "react"
 import { Row, Col } from "react-bootstrap";
 import BadgerMessage from "./BadgerMessage";
+import { Pagination } from "react-bootstrap";
 
 export default function BadgerChatroom(props) {
 
+    const [page, setPage] = useState(1);
     const [messages, setMessages] = useState([]);
 
     const loadMessages = () => {
-        fetch(`https://cs571api.cs.wisc.edu/rest/s26/hw6/messages?chatroom=${props.name}&page=1`, {
+        fetch(`https://cs571api.cs.wisc.edu/rest/s26/hw6/messages?chatroom=${props.name}&page=${page}`, {
             headers: {
                 "X-CS571-ID": CS571.getBadgerId()
             }
@@ -20,7 +22,7 @@ export default function BadgerChatroom(props) {
     // Why can't we just say []?
     // The BadgerChatroom doesn't unload/reload when switching
     // chatrooms, only its props change! Try it yourself.
-    useEffect(loadMessages, [props]);
+    useEffect(loadMessages, [props.name, page]);
 
     return <>
         <h1>{props.name} Chatroom</h1>
@@ -49,5 +51,17 @@ export default function BadgerChatroom(props) {
                     <p>There are no messages on this page yet!</p>
                 </>
         }
+
+        <Pagination>
+            {[1,2,3,4].map(p => (
+                <Pagination.Item
+                    key={p}
+                    active={page === p}
+                    onClick={() => setPage(p)}
+                >
+                    {p}
+                </Pagination.Item>
+            ))}
+        </Pagination>
     </>
 }

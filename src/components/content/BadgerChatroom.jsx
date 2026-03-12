@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react"
+import { Row, Col } from "react-bootstrap";
+import BadgerMessage from "./BadgerMessage";
 
 export default function BadgerChatroom(props) {
 
@@ -28,11 +30,20 @@ export default function BadgerChatroom(props) {
         <hr/>
         {
             messages.length > 0 ?
-                <>
+                <Row>
                     {
-                        /* TODO: Complete displaying of messages. */
+                        messages.map(message => (
+                            <Col xs={12} md={6} lg={4} key={message.id}>
+                                <BadgerMessage
+                                    title={message.title}
+                                    poster={message.poster}
+                                    content={message.content}
+                                    created={message.created}
+                                />
+                            </Col>
+                        ))
                     }
-                </>
+                </Row>
                 :
                 <>
                     <p>There are no messages on this page yet!</p>

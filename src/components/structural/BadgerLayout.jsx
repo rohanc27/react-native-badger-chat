@@ -33,7 +33,15 @@ function BadgerLayout(props) {
                         <Nav.Link as={Link} to="register">Register</Nav.Link>
                         <NavDropdown title="Chatrooms">
                             {
-                                /* TODO Display a NavDropdown.Item for each chatroom that sends the user to that chatroom! */
+                                props.chatrooms.map(chatroom => (
+                                    <NavDropdown.Item
+                                        as={Link}
+                                        to={`chatrooms/${chatroom}`}
+                                        key={chatroom}
+                                    >
+                                        {chatroom}
+                                    </NavDropdown.Item>
+                                ))
                             }
                         </NavDropdown>
                     </Nav>

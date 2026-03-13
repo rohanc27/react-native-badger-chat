@@ -51,7 +51,7 @@ export default function BadgerChatroom(props) {
     };
 
     const deletePost = async (id) => {
-        
+
         const res = await fetch(
             `https://cs571api.cs.wisc.edu/rest/s26/hw6/messages?id=${id}`,
             {
@@ -65,6 +65,7 @@ export default function BadgerChatroom(props) {
 
         if (res.status === 200) {
             alert("Successfully deleted the post!");
+            setPage(1);
             loadMessages();
         }
     };
@@ -109,10 +110,13 @@ export default function BadgerChatroom(props) {
                         messages.map(message => (
                             <Col xs={12} md={6} lg={4} key={message.id}>
                                 <BadgerMessage
+                                    id={message.id}
                                     title={message.title}
                                     poster={message.poster}
                                     content={message.content}
                                     created={message.created}
+                                    isOwner={loginStatus?.toLowerCase() === message.poster?.toLowerCase()}
+                                    onDelete={deletePost}
                                 />
                             </Col>
                         ))
